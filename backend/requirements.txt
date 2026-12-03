@@ -1,0 +1,14 @@
+# Python 3.10-3.12 recommended. PyTorch/torchvision must be a compatible pair.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-multipart>=0.0.12,<1
+pydantic-settings>=2.4,<3
+numpy>=1.24,<3
+Pillow>=10,<13
+soundfile>=0.12,<1
+opencv-contrib-python>=4.10,<4.12
+mediapipe>=0.10.14,<0.10.22
+transformers>=4.45,<5
+# Install matching CPU/CUDA builds from https://pytorch.org/get-started/locally/
+torch>=2.2,<3
+torchvision>=0.17,<1

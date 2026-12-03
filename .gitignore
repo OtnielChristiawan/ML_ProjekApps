@@ -1,0 +1,19 @@
+# Sensitive/large model files and local media
+models/*.pt
+models/*.zip
+uploads/
+*.mp4
+*.avi
+*.flv
+*.mov
+*.mkv
+*.webm
+*.wav
+backend/.venv/
+backend/.env
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
