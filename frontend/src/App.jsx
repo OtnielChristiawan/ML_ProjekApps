@@ -6,6 +6,14 @@ import {
   Volume2, X,
 } from 'lucide-react';
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || ""
+).replace(/\/$/, "");
+
+const API_HEADERS = API_BASE_URL.includes("ngrok")
+  ? { "ngrok-skip-browser-warning": "true" }
+  : {};
+
 const COLORS = {
   Angry: '#f57475',
   Disgust: '#b18cf5',
@@ -69,7 +77,7 @@ function ModelRibbon() {
 }
 function EmotionPill({ label, tiny = false }) {
   return (
-    <span className={`emotion-pill ${tiny ? 'small' : ''}`} style={{'--emotion': COLORS[label] || '#8e9bb6'}}>
+    <span className={`emotion-pill ${tiny ? 'small' : ''}`} style={{ '--emotion': COLORS[label] || '#8e9bb6' }}>
       <span className="emotion-dot" /> {ID_LABEL[label] || label}
     </span>
   );
@@ -77,8 +85,8 @@ function EmotionPill({ label, tiny = false }) {
 function ConfidenceBar({ label, amount, compact = false }) {
   return (
     <div className={`confidence-row ${compact ? 'compact' : ''}`}>
-      <div className="confidence-label"><span className="legend-dot" style={{background:COLORS[label]}} />{ID_LABEL[label]}</div>
-      <div className="confidence-track"><div className="confidence-fill" style={{width:`${amount * 100}%`, background:COLORS[label]}} /></div>
+      <div className="confidence-label"><span className="legend-dot" style={{ background: COLORS[label] }} />{ID_LABEL[label]}</div>
+      <div className="confidence-track"><div className="confidence-fill" style={{ width: `${amount * 100}%`, background: COLORS[label] }} /></div>
       <strong>{pct(amount)}</strong>
     </div>
   );
@@ -86,7 +94,7 @@ function ConfidenceBar({ label, amount, compact = false }) {
 function SaveReport({ analysis }) {
   const save = () => {
     const json = JSON.stringify(analysis, null, 2);
-    const file = new Blob([json], { type:'application/json' });
+    const file = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = url;
@@ -115,7 +123,7 @@ export default function App() {
 
   const refreshStatus = useCallback(async () => {
     try {
-      const response = await fetch('/api/health');
+      const response = await fetch(`${API_BASE_URL}/api/health`, { headers: API_HEADERS });
       if (!response.ok) throw new Error('Backend error');
       const health = await response.json();
       setStatus(health);
@@ -136,7 +144,7 @@ export default function App() {
     setError(''); setAnalysis(null); setSelectedSegment(0);
     setShowFramePreviews(false);
     const ext = picked.name.split('.').pop()?.toLowerCase();
-    if (!['mp4','mov','mkv','webm','avi','flv','m4v'].includes(ext)) {
+    if (!['mp4', 'mov', 'mkv', 'webm', 'avi', 'flv', 'm4v'].includes(ext)) {
       setError('Format tidak didukung. Pilih MP4, MOV, MKV, WEBM, AVI, FLV, atau M4V.');
       return;
     }
@@ -159,7 +167,7 @@ export default function App() {
     payload.append('visual_mode', visualMode || 'original_center_crop');
     payload.append('debug_visual_frames', String(Boolean(debugFrames)));
     try {
-      const response = await fetch('/api/predict', { method: 'POST', body: payload });
+      const response = await fetch(`${API_BASE_URL}/api/predict`, { method: 'POST', headers: API_HEADERS, body: payload });
       const responseData = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(responseData.detail || 'Analisis gagal.');
       setAnalysis(responseData);
@@ -189,7 +197,7 @@ export default function App() {
       <header className="topbar container">
         <Logo />
         <div className="topbar-right">
-          <a className="header-link" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">API Docs <ArrowDownRight size={16} /></a>
+          <a className="header-link" href={`${API_BASE_URL || "http://127.0.0.1:8000"}/docs`} target="_blank" rel="noreferrer">API Docs <ArrowDownRight size={16} /></a>
           <Status state={status} onRefresh={refreshStatus} />
         </div>
       </header>
@@ -228,9 +236,9 @@ export default function App() {
             </div>
           )}
           <div className="upload-panel">
-            <div className="upload-zone" onDragOver={e => {e.preventDefault();setDragging(true)}}
-              onDragLeave={e => {e.preventDefault();setDragging(false)}}
-              onDrop={e => {e.preventDefault();setDragging(false);choose(e.dataTransfer.files[0])}}
+            <div className="upload-zone" onDragOver={e => { e.preventDefault(); setDragging(true) }}
+              onDragLeave={e => { e.preventDefault(); setDragging(false) }}
+              onDrop={e => { e.preventDefault(); setDragging(false); choose(e.dataTransfer.files[0]) }}
               data-dragging={dragging}>
               <input ref={inputRef} type="file" accept="video/*,.flv,.mkv,.m4v" hidden onChange={e => choose(e.target.files?.[0])} />
               <div className="upload-icon"><UploadCloud size={33} strokeWidth={1.7} /></div>
@@ -258,14 +266,14 @@ export default function App() {
                   Sertakan preview frame debug (sementara)
                 </label>
               </div>
-              {file && <div className="selected-file"><Check size={15}/><span title={file.name}>{file.name}</span><b>{(file.size/1024/1024).toFixed(1)} MB</b><button title="Hapus file" onClick={() => {setFile(null);setPreview(null);setAnalysis(null)}}><X size={15}/></button></div>}
+              {file && <div className="selected-file"><Check size={15} /><span title={file.name}>{file.name}</span><b>{(file.size / 1024 / 1024).toFixed(1)} MB</b><button title="Hapus file" onClick={() => { setFile(null); setPreview(null); setAnalysis(null) }}><X size={15} /></button></div>}
               <button className="primary-button" disabled={!file || working || status?.status !== 'ready'} onClick={analyze}>
-                {working ? <><LoaderCircle className="spinner" size={19} /> Menganalisis video...</> : <><Sparkles size={19} /> Mulai analisis <ArrowRight size={17}/></>}
+                {working ? <><LoaderCircle className="spinner" size={19} /> Menganalisis video...</> : <><Sparkles size={19} /> Mulai analisis <ArrowRight size={17} /></>}
               </button>
-              <p className="aside-privacy"><ShieldCheck size={14}/> Inference asli, tanpa prediksi dummy</p>
+              <p className="aside-privacy"><ShieldCheck size={14} /> Inference asli, tanpa prediksi dummy</p>
             </div>
           </div>
-          {error && <div className="notice error" role="alert"><CircleAlert size={18}/><span>{error}</span></div>}
+          {error && <div className="notice error" role="alert"><CircleAlert size={18} /><span>{error}</span></div>}
         </section>
 
         {analysis ? (
@@ -274,44 +282,44 @@ export default function App() {
             <div className="results-toolbar"><div><span className="subtle">VIDEO</span><strong>{analysis.filename}</strong></div><SaveReport analysis={analysis} /></div>
             <div className="summary-grid">
               <article className="dominant-card">
-                <div className="card-top"><span>EMOSI DOMINAN</span><Sparkles size={18}/></div>
-                <div className="emotion-large" style={{color:COLORS[analysis.overall.label]}}>{ID_LABEL[analysis.overall.label]}</div>
+                <div className="card-top"><span>EMOSI DOMINAN</span><Sparkles size={18} /></div>
+                <div className="emotion-large" style={{ color: COLORS[analysis.overall.label] }}>{ID_LABEL[analysis.overall.label]}</div>
                 <div className="big-confidence">{pct(analysis.overall.confidence)} <span>probabilitas rerata</span></div>
-                <div className="card-accent" style={{background:COLORS[analysis.overall.label]}} />
+                <div className="card-accent" style={{ background: COLORS[analysis.overall.label] }} />
               </article>
-              <article className="stat-card"><div className="card-top"><span>SEGMENTASI</span><Layers3 size={18}/></div><div className="stat-number">{analysis.segments_count}<span>segmen</span></div><div className="stat-bottom">Setiap ±3 detik</div></article>
-              <article className="stat-card"><div className="card-top"><span>DURASI</span><Clock3 size={18}/></div><div className="stat-number">{readable(analysis.analyzed_duration_sec)}</div><div className="stat-bottom">{analysis.skipped_tail_sec > 0 ? `${analysis.skipped_tail_sec.toFixed(1)} detik terakhir dilewati` : 'Seluruh durasi dianalisis'}</div></article>
+              <article className="stat-card"><div className="card-top"><span>SEGMENTASI</span><Layers3 size={18} /></div><div className="stat-number">{analysis.segments_count}<span>segmen</span></div><div className="stat-bottom">Setiap ±3 detik</div></article>
+              <article className="stat-card"><div className="card-top"><span>DURASI</span><Clock3 size={18} /></div><div className="stat-number">{readable(analysis.analyzed_duration_sec)}</div><div className="stat-bottom">{analysis.skipped_tail_sec > 0 ? `${analysis.skipped_tail_sec.toFixed(1)} detik terakhir dilewati` : 'Seluruh durasi dianalisis'}</div></article>
             </div>
             <div className="analysis-grid">
               <article className="dark-card timeline-card">
-                <div className="card-title"><div><span className="eyebrow">EVOLUSI EMOSI</span><h3>Timeline video</h3></div><div className="card-icon"><BarChart3 size={19}/></div></div>
+                <div className="card-title"><div><span className="eyebrow">EVOLUSI EMOSI</span><h3>Timeline video</h3></div><div className="card-icon"><BarChart3 size={19} /></div></div>
                 <p className="small-muted">Klik segmen untuk melihat rincian serta melompat ke waktunya di video.</p>
                 <div className="timeline">
                   {analysis.segments.map((item, index) => (
                     <button key={index} className={`timeline-block ${selectedSegment === index ? 'selected' : ''}`}
-                      onClick={() => jumpTo(index)} style={{background:COLORS[item.fusion.label]}}
+                      onClick={() => jumpTo(index)} style={{ background: COLORS[item.fusion.label] }}
                       title={`${readable(item.start_sec)}–${readable(item.end_sec)}: ${ID_LABEL[item.fusion.label]}`}>
                       <span>{item.index}</span>
                     </button>
                   ))}
                 </div>
                 <div className="timeline-range"><span>00:00</span><span>{readable(analysis.analyzed_duration_sec)}</span></div>
-                <div className="legend">{LABELS.map(label=><span key={label}><i style={{background:COLORS[label]}} />{ID_LABEL[label]}</span>)}</div>
+                <div className="legend">{LABELS.map(label => <span key={label}><i style={{ background: COLORS[label] }} />{ID_LABEL[label]}</span>)}</div>
                 <div className="segment-list">
-                  {analysis.segments.map((item,index) => <button key={index} className={`segment-list-item ${index===selectedSegment ? 'active' : ''}`} onClick={() => jumpTo(index)}>
-                    <span className="segment-number">{String(item.index).padStart(2,'0')}</span>
+                  {analysis.segments.map((item, index) => <button key={index} className={`segment-list-item ${index === selectedSegment ? 'active' : ''}`} onClick={() => jumpTo(index)}>
+                    <span className="segment-number">{String(item.index).padStart(2, '0')}</span>
                     <span className="segment-time">{readable(item.start_sec)} — {readable(item.end_sec)}</span>
                     <EmotionPill label={item.fusion.label} tiny />
                     <strong>{pct(item.fusion.confidence)}</strong>
-                    <ChevronRight size={16}/>
+                    <ChevronRight size={16} />
                   </button>)}
                 </div>
               </article>
               <article className="dark-card breakdown-card">
-                <div className="card-title"><div><span className="eyebrow">DETAIL SEGMEN</span><h3>Segmen {active?.index ?? 1} <span>{active && `${readable(active.start_sec)} – ${readable(active.end_sec)}`}</span></h3></div><div className="card-icon"><Activity size={19}/></div></div>
+                <div className="card-title"><div><span className="eyebrow">DETAIL SEGMEN</span><h3>Segmen {active?.index ?? 1} <span>{active && `${readable(active.start_sec)} – ${readable(active.end_sec)}`}</span></h3></div><div className="card-icon"><Activity size={19} /></div></div>
                 <div className="selected-prediction">{active && <><EmotionPill label={active.fusion.label} /><strong>{pct(active.fusion.confidence)}</strong></>}</div>
-                <div className="confidence-list">{active && LABELS.map(label=><ConfidenceBar key={label} label={label} amount={active.fusion.probabilities[label]}/>)}</div>
-                <div className="modalities"><div><span><AudioLines size={15}/> Audio-only</span>{active && <><EmotionPill label={active.audio.label} tiny /><strong>{pct(active.audio.confidence)}</strong></>}</div><div><span><ScanFace size={15}/> Visual-only</span>{active && <><EmotionPill label={active.visual.label} tiny /><strong>{pct(active.visual.confidence)}</strong></>}</div></div>
+                <div className="confidence-list">{active && LABELS.map(label => <ConfidenceBar key={label} label={label} amount={active.fusion.probabilities[label]} />)}</div>
+                <div className="modalities"><div><span><AudioLines size={15} /> Audio-only</span>{active && <><EmotionPill label={active.audio.label} tiny /><strong>{pct(active.audio.confidence)}</strong></>}</div><div><span><ScanFace size={15} /> Visual-only</span>{active && <><EmotionPill label={active.visual.label} tiny /><strong>{pct(active.visual.confidence)}</strong></>}</div></div>
                 {active?.visual_analysis && (
                   <div className="visual-analysis-details">
                     <div className="visual-mode-indicator">
@@ -355,13 +363,13 @@ export default function App() {
               </article>
             </div>
             <article className="dark-card distribution-card">
-              <div className="card-title"><div><span className="eyebrow">SELURUH VIDEO</span><h3>Distribusi probabilitas rata-rata</h3></div><div className="card-icon"><BarChart3 size={19}/></div></div>
-              <div className="distribution-grid">{ranked.map(label=><ConfidenceBar key={label} label={label} amount={analysis.overall.probabilities[label]}/>)}</div>
+              <div className="card-title"><div><span className="eyebrow">SELURUH VIDEO</span><h3>Distribusi probabilitas rata-rata</h3></div><div className="card-icon"><BarChart3 size={19} /></div></div>
+              <div className="distribution-grid">{ranked.map(label => <ConfidenceBar key={label} label={label} amount={analysis.overall.probabilities[label]} />)}</div>
             </article>
           </section>
         ) : (
           <section className="empty-results">
-            <div className="empty-results-icon"><BarChart3 size={26}/></div>
+            <div className="empty-results-icon"><BarChart3 size={26} /></div>
             <div><span className="eyebrow">02 / HASIL ANALISIS</span><h3>Hasil analisis akan muncul di sini</h3><p>Unggah video dan klik “Mulai analisis” untuk melihat timeline, probabilitas, dan perbandingan audio–visual.</p></div>
           </section>
         )}
@@ -369,11 +377,11 @@ export default function App() {
         <section className="methodology">
           <div className="method-heading"><span className="eyebrow">TENTANG MODEL</span><h2>Dibangun dari eksperimen, <em>bukan asumsi.</em></h2></div>
           <div className="method-cards">
-            <div><div className="method-icon"><Volume2 size={21}/></div><h4>Audio backbone</h4><p>HuBERT fine-tuned memproses sinyal audio 16 kHz dan menghasilkan embedding 768D.</p></div>
-            <div><div className="method-icon"><ScanFace size={21}/></div><h4>Visual backbone</h4><p>ResNet-18 fine-tuned membaca 8 frame tiap segmen dan menghasilkan embedding 512D.</p></div>
-            <div><div className="method-icon"><Layers3 size={21}/></div><h4>Gated Fusion</h4><p>Dua embedding digabung melalui gate terlatih seed 42; tidak ada retraining dalam aplikasi.</p></div>
+            <div><div className="method-icon"><Volume2 size={21} /></div><h4>Audio backbone</h4><p>HuBERT fine-tuned memproses sinyal audio 16 kHz dan menghasilkan embedding 768D.</p></div>
+            <div><div className="method-icon"><ScanFace size={21} /></div><h4>Visual backbone</h4><p>ResNet-18 fine-tuned membaca 8 frame tiap segmen dan menghasilkan embedding 512D.</p></div>
+            <div><div className="method-icon"><Layers3 size={21} /></div><h4>Gated Fusion</h4><p>Dua embedding digabung melalui gate terlatih seed 42; tidak ada retraining dalam aplikasi.</p></div>
           </div>
-          <div className="research-note"><Info size={18}/><p><strong>Catatan riset:</strong> Test Macro F1 model fusion pada CREMA-D sebesar <b>67,32%</b> (1.140 klip) dengan preprocessing penelitian asli. Skor itu bukan jaminan ketepatan pada video baru. Face-aware mengubah distribusi input dan bersifat eksperimental; evaluasi ulang pada validation atau dataset uji baru diperlukan sebelum mengklaim peningkatan performa. Prediksi bukan bukti keadaan emosional yang sesungguhnya.</p></div>
+          <div className="research-note"><Info size={18} /><p><strong>Catatan riset:</strong> Test Macro F1 model fusion pada CREMA-D sebesar <b>67,32%</b> (1.140 klip) dengan preprocessing penelitian asli. Skor itu bukan jaminan ketepatan pada video baru. Face-aware mengubah distribusi input dan bersifat eksperimental; evaluasi ulang pada validation atau dataset uji baru diperlukan sebelum mengklaim peningkatan performa. Prediksi bukan bukti keadaan emosional yang sesungguhnya.</p></div>
         </section>
       </main>
       <footer className="footer container"><Logo /><span>CREMA-D RESEARCH PROTOTYPE • 2026</span><span>HuBERT + ResNet-18 + Gated Fusion</span></footer>

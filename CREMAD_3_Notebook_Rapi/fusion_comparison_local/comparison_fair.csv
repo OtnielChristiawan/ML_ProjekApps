@@ -1,0 +1,5 @@
+method,fusion_type,val_macro_f1_mean,std,bias,trainable_params
+Concatenation + MLP (retrain 5 seed),Feature-level,0.718295896557138,0.0016205299383403985,epoch pilih dari val,344774
+Weighted Late Fusion (alpha dari train),Decision-level,0.6980302271026892,,alpha dari train (jujur),0
+Weighted Late Fusion (alpha dari val),Decision-level,0.7275812433405036,,alpha DISEMBILKAN dari val (optimistis),0
+Gated Feature Fusion (5 seed),Feature-level,0.7300684223483389,0.003989120945750173,epoch pilih dari val,206150

@@ -1,0 +1,12 @@
+{
+  "alpha_train": 0.5750000000000001,
+  "alpha_val": 0.675,
+  "f1_weighted_alpha_train": 0.6980302271026892,
+  "f1_weighted_alpha_val": 0.7275812433405036,
+  "f1_concat": 0.7177708037582541,
+  "f1_gated_seed42": 0.7260882908347042,
+  "gated_f1_mean": 0.7300684223483389,
+  "gated_f1_std": 0.003989120945750173,
+  "baseline_ckpt_epoch": 16,
+  "baseline_ckpt_f1": 0.7177708037582541
+}

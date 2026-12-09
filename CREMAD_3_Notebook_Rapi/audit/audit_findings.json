@@ -1,0 +1,148 @@
+[
+  {
+    "poin": "1. Lima seed split & protokol sama",
+    "status": "PERLU PEMERIKSAAN",
+    "bukti": {
+      "split": {
+        "train_n": 5105,
+        "val_n": 1133,
+        "train_unique": 5105,
+        "val_unique": 1133,
+        "split_overlap": 0,
+        "actor_overlap": 0,
+        "train_actors": 63,
+        "val_actors": 14,
+        "label_dist_train": [
+          873,
+          867,
+          875,
+          875,
+          747,
+          868
+        ],
+        "label_dist_val": [
+          193,
+          193,
+          193,
+          195,
+          167,
+          192
+        ],
+        "gated_seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "gated_epochs_per_seed": {
+          "42": 15,
+          "43": 20,
+          "44": 13,
+          "45": 15,
+          "46": 17
+        },
+        "concat_history_rows": 26,
+        "concat_history_epoch_max": 26
+      },
+      "catatan": "fusion_mlp_history.csv hanya punya kolom tanpa seed; tidak bisa prove seed 42-46 dari file itu",
+      "gated_history_cols": [
+        "seed",
+        "epoch",
+        "train_loss",
+        "val_macro_f1"
+      ]
+    }
+  },
+  {
+    "poin": "2. Gated vs Concat konsisten",
+    "status": "PERLU PEMERIKSAAN",
+    "bukti": {
+      "concat_ckpt_epoch": 16,
+      "concat_ckpt_f1": 0.7177708037582541,
+      "concat_feature_mean_sum": 822.3928833007812,
+      "concat_feature_std_sum": 389.0524597167969,
+      "gated_ckpt_epoch": 5,
+      "gated_ckpt_f1": 0.7260882908347042,
+      "gated_seed": 42,
+      "gated_dim": 128,
+      "gated_feature_mean_sum": 822.3928833007812,
+      "gated_feature_std_sum": 389.0524597167969,
+      "mean_identical": true,
+      "std_identical": true
+    }
+  },
+  {
+    "poin": "3. Checkpoint lama vs log",
+    "status": "TERPERIKSA",
+    "bukti": {
+      "ckpt_epoch": 16,
+      "ckpt_val_f1": 0.7177708037582541,
+      "history_best_epoch": 16,
+      "history_best_f1": 0.7177708037582541,
+      "history_max_epoch": 26,
+      "doc_old_claim": 0.718870539,
+      "claim_reproducible": false,
+      "epoch7_in_history": 0.7118693554281285
+    }
+  },
+  {
+    "poin": "4. Mekanisme gate sesuai laporan",
+    "status": "TERPERIKSA",
+    "bukti": {
+      "gate_min": 0.06722786277532578,
+      "gate_max": 0.9531506299972534,
+      "gate_mean": 0.4654465317726135,
+      "dims_audio_dom_gt075": 16,
+      "dims_visual_dom_lt025": 28,
+      "dims_mid": 84,
+      "per_sample_std_mean": 0.2748718857765198,
+      "gate_is_constant_per_dim": false,
+      "f1_with_learned_gate": 0.7260882908347042,
+      "f1_gate_forced_audio": 0.6646441477308805,
+      "f1_gate_forced_visual": 0.4552262378480912,
+      "gate_is_informative": true
+    }
+  },
+  {
+    "poin": "5. Model gated untuk test ditetapkan",
+    "status": "PERLU PEMERIKSAAN",
+    "bukti": {
+      "candidates": {
+        "gated_feature_best.pt (notebook, seed 42)": {
+          "exists": true,
+          "size": 840869
+        },
+        "gated_feature_best.pt (script lokal)": {
+          "exists": true,
+          "size": 841445
+        }
+      },
+      "notebook_ckpt": {
+        "epoch": 5,
+        "val_macro_f1": 0.7260882908347042,
+        "seed": 42,
+        "dim": 128,
+        "has_mean_std": true,
+        "labels": [
+          "Angry",
+          "Disgust",
+          "Fear",
+          "Happy",
+          "Neutral",
+          "Sad"
+        ],
+        "feature_order": "hubert_768_then_resnet18_512"
+      },
+      "script_ckpt": {
+        "epoch": 5,
+        "val_macro_f1": 0.7260882908347042,
+        "seed": 42,
+        "dim": 128
+      },
+      "two_checkpoints_differ": false,
+      "doc_names_seed42_checkpoint": true,
+      "doc_states_chosen_model": true
+    }
+  }
+]

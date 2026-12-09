@@ -1,0 +1,118 @@
+{
+  "split": "5105 train / 1133 val, speaker-independent",
+  "normalization": "train-only stats, identical byte-for-byte",
+  "protocol": "kedua metode dilatih dengan hyperparameter identik per setting; 5 seed (42-46) per setting",
+  "note": "Dua setting learning rate diuji, masing-masing dengan concat dan gated pada setting yang sama. Menambah setting kedua menguji apakah keunggulan gated bergantung pada pilihan LR.",
+  "settings": [
+    {
+      "setting": "LR 5e-4 (gated default, matched)",
+      "lr": 0.0005,
+      "max_epochs": null,
+      "concat_mean": 0.7198967316316682,
+      "concat_std": 0.004146260173927248,
+      "gated_mean": 0.7300684223483389,
+      "gated_std": 0.004459972802582819,
+      "delta_mean": 0.010171690716670678,
+      "gated_wins_seeds": 5,
+      "n_seeds": 5,
+      "per_seed": [
+        {
+          "seed": 42,
+          "concat_f1": 0.7165542342644508,
+          "gated_f1": 0.7260882908347042,
+          "delta": 0.009534056570253413,
+          "concat_epoch": 4,
+          "gated_epoch": 5
+        },
+        {
+          "seed": 43,
+          "concat_f1": 0.7263138394199213,
+          "gated_f1": 0.726357936286037,
+          "delta": 4.409686611561714e-05,
+          "concat_epoch": 11,
+          "gated_epoch": 10
+        },
+        {
+          "seed": 44,
+          "concat_f1": 0.7160183184565363,
+          "gated_f1": 0.7329639435580205,
+          "delta": 0.01694562510148423,
+          "concat_epoch": 12,
+          "gated_epoch": 3
+        },
+        {
+          "seed": 45,
+          "concat_f1": 0.7210229238732463,
+          "gated_f1": 0.7285881000940874,
+          "delta": 0.0075651762208410744,
+          "concat_epoch": 8,
+          "gated_epoch": 5
+        },
+        {
+          "seed": 46,
+          "concat_f1": 0.7195743421441864,
+          "gated_f1": 0.7363438409688454,
+          "delta": 0.016769498824659057,
+          "concat_epoch": 8,
+          "gated_epoch": 7
+        }
+      ]
+    },
+    {
+      "setting": "LR 1e-3 (concat default, matched)",
+      "lr": 0.001,
+      "max_epochs": null,
+      "concat_mean": 0.7182958965571381,
+      "concat_std": 0.0018118075508513371,
+      "gated_mean": 0.724445991849105,
+      "gated_std": 0.004812772015392464,
+      "delta_mean": 0.0061500952919669285,
+      "gated_wins_seeds": 4,
+      "n_seeds": 5,
+      "per_seed": [
+        {
+          "seed": 42,
+          "concat_f1": 0.7158987104833919,
+          "gated_f1": 0.7297315857994752,
+          "delta": 0.013832875316083237,
+          "concat_epoch": 6,
+          "gated_epoch": 10
+        },
+        {
+          "seed": 43,
+          "concat_f1": 0.7208731774480235,
+          "gated_f1": 0.7192202846824544,
+          "delta": -0.001652892765569125,
+          "concat_epoch": 12,
+          "gated_epoch": 3
+        },
+        {
+          "seed": 44,
+          "concat_f1": 0.7177651875767022,
+          "gated_f1": 0.7194941758593073,
+          "delta": 0.0017289882826051484,
+          "concat_epoch": 6,
+          "gated_epoch": 7
+        },
+        {
+          "seed": 45,
+          "concat_f1": 0.7189176290944532,
+          "gated_f1": 0.7262138665564261,
+          "delta": 0.007296237461972832,
+          "concat_epoch": 4,
+          "gated_epoch": 7
+        },
+        {
+          "seed": 46,
+          "concat_f1": 0.7180247781831195,
+          "gated_f1": 0.727570046347862,
+          "delta": 0.009545268164742549,
+          "concat_epoch": 9,
+          "gated_epoch": 12
+        }
+      ]
+    }
+  ],
+  "primary_setting": "LR 5e-4 (gated default, matched)",
+  "final_model": "Gated Feature Fusion, seed 42, epoch 5"
+}

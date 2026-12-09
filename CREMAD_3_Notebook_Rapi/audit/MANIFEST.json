@@ -1,0 +1,235 @@
+{
+  "created": "2026-12-02",
+  "methods": [
+    "Concatenation + MLP",
+    "Weighted Late Fusion",
+    "Gated Feature Fusion"
+  ],
+  "split": {
+    "train": 5105,
+    "val": 1133,
+    "test": 1140,
+    "type": "speaker-independent"
+  },
+  "final_model": "Gated Feature Fusion, seed 42, epoch 5 (checkpoints/gated_feature_best.pt)",
+  "note": "sha256 untuk audit/MANIFEST.json tidak dicantumkan karena mustahil menghitung hash dirinya sendiri.",
+  "files": [
+    {
+      "path": "notebook/03_Multimodal_Fusion_EXECUTED.ipynb",
+      "status": "ok",
+      "bytes": 50702,
+      "sha256": "77af8a0d68c07774",
+      "source": "03_Multimodal_Fusion_EXECUTED.ipynb"
+    },
+    {
+      "path": "notebook/03_Multimodal_Fusion.ipynb",
+      "status": "ok",
+      "bytes": 31317,
+      "sha256": "079c1b6341b4c603",
+      "source": "03_Multimodal_Fusion.ipynb"
+    },
+    {
+      "path": "notebook/Progress ML.md",
+      "status": "ok",
+      "bytes": 41528,
+      "sha256": "806e5db68069119a",
+      "source": "Progress ML.md"
+    },
+    {
+      "path": "scripts/run_3_methods.py",
+      "status": "ok",
+      "bytes": 10558,
+      "sha256": "4d0da26276b96b8f",
+      "source": "run_3_methods.py"
+    },
+    {
+      "path": "scripts/run_concat_retrain.py",
+      "status": "ok",
+      "bytes": 4894,
+      "sha256": "788d9d4c99e99103",
+      "source": "run_concat_retrain.py"
+    },
+    {
+      "path": "scripts/audit_check.py",
+      "status": "ok",
+      "bytes": 8030,
+      "sha256": "13816bc982f583ec",
+      "source": "audit_check.py"
+    },
+    {
+      "path": "scripts/audit_concat_matched.py",
+      "status": "ok",
+      "bytes": 2964,
+      "sha256": "7b53afd97519ecc1",
+      "source": "audit_concat_matched.py"
+    },
+    {
+      "path": "checkpoints/gated_feature_best.pt",
+      "status": "ok",
+      "bytes": 840869,
+      "sha256": "e7469f47b18e0cf7",
+      "source": "CREMAD-Fusion-Project/checkpoints/fusion_comparison/gated_feature_best.pt"
+    },
+    {
+      "path": "checkpoints/fusion_mlp_best.pt (baseline concat, TIDAK ditimpa)",
+      "status": "ok",
+      "bytes": 1393469,
+      "sha256": "21bc77623ee2662c",
+      "source": "CREMAD-Fusion-Project/checkpoints/fusion_mlp_best.pt"
+    },
+    {
+      "path": "evaluations/fusion_3_methods_comparison.csv",
+      "status": "ok",
+      "bytes": 639,
+      "sha256": "8c3281f61bb0ae9a",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/fusion_3_methods_comparison.csv"
+    },
+    {
+      "path": "evaluations/gated_multiseed_summary.csv",
+      "status": "ok",
+      "bytes": 237,
+      "sha256": "dc761bd8c2bedbe6",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/gated_multiseed_summary.csv"
+    },
+    {
+      "path": "evaluations/gated_multiseed_history.csv",
+      "status": "ok",
+      "bytes": 3566,
+      "sha256": "32e28ddcf07c1d44",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/gated_multiseed_history.csv"
+    },
+    {
+      "path": "evaluations/gated_training_history.csv",
+      "status": "ok",
+      "bytes": 942,
+      "sha256": "b2c1c2b51181a178",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/gated_training_history.csv"
+    },
+    {
+      "path": "evaluations/weighted_search_validation.csv",
+      "status": "ok",
+      "bytes": 2478,
+      "sha256": "ee7498e608728ffe",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/weighted_search_validation.csv"
+    },
+    {
+      "path": "evaluations/weighted_search_train.csv",
+      "status": "ok",
+      "bytes": 1229,
+      "sha256": "c337b6294b40bd33",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/weighted_search_train.csv"
+    },
+    {
+      "path": "evaluations/fusion_3_methods_val_predictions.csv",
+      "status": "ok",
+      "bytes": 45911,
+      "sha256": "8012b6dfbd8036bc",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/fusion_3_methods_val_predictions.csv"
+    },
+    {
+      "path": "evaluations/fusion_comparison.png",
+      "status": "ok",
+      "bytes": 64054,
+      "sha256": "8eed23e9b84208d4",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/fusion_comparison.png"
+    },
+    {
+      "path": "evaluations/confusion_concatenation_mlp.png",
+      "status": "ok",
+      "bytes": 52635,
+      "sha256": "184857b1312fdb05",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/confusion_concatenation_mlp.png"
+    },
+    {
+      "path": "evaluations/confusion_weighted_late.png",
+      "status": "ok",
+      "bytes": 51238,
+      "sha256": "fdc71bf540104571",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/confusion_weighted_late.png"
+    },
+    {
+      "path": "evaluations/confusion_gated_feature.png",
+      "status": "ok",
+      "bytes": 52036,
+      "sha256": "41e18d6b1e858821",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_comparison/confusion_gated_feature.png"
+    },
+    {
+      "path": "evaluations/fusion_mlp_history.csv",
+      "status": "ok",
+      "bytes": 2102,
+      "sha256": "3b973fded3be6aa3",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_mlp_history.csv"
+    },
+    {
+      "path": "evaluations/fusion_mlp_val_predictions.csv",
+      "status": "ok",
+      "bytes": 31968,
+      "sha256": "ac5fc8cf7e0bc2b5",
+      "source": "CREMAD-Fusion-Project/evaluations/fusion_mlp_val_predictions.csv"
+    },
+    {
+      "path": "manifests/train_kaggle.csv",
+      "status": "ok",
+      "bytes": 1484442,
+      "sha256": "0252299efa2a346a",
+      "source": "CREMAD-Audio-Project/manifests/train_kaggle.csv"
+    },
+    {
+      "path": "manifests/val_kaggle.csv",
+      "status": "ok",
+      "bytes": 329678,
+      "sha256": "566be029c42fa676",
+      "source": "CREMAD-Audio-Project/manifests/val_kaggle.csv"
+    },
+    {
+      "path": "manifests/test_kaggle.csv",
+      "status": "ok",
+      "bytes": 331682,
+      "sha256": "b9b63867862bccd7",
+      "source": "CREMAD-Audio-Project/manifests/test_kaggle.csv"
+    },
+    {
+      "path": "audit/audit_findings.json",
+      "status": "ok",
+      "bytes": 3715,
+      "sha256": "6e14fd6e89898f10",
+      "source": "audit/audit_findings.json"
+    },
+    {
+      "path": "audit/matched_protocol_comparison.csv",
+      "status": "ok",
+      "bytes": 1334,
+      "sha256": "faedcc0514c65049",
+      "source": "audit/matched_protocol_comparison.csv"
+    },
+    {
+      "path": "audit/matched_protocol_summary.json",
+      "status": "ok",
+      "bytes": 3604,
+      "sha256": "0b206d6b216e3577",
+      "source": "audit/matched_protocol_summary.json"
+    },
+    {
+      "path": "audit/matched_protocol_summary.csv",
+      "status": "ok",
+      "bytes": 383,
+      "sha256": "9577ee61b0e7a817",
+      "source": "audit/matched_protocol_summary.csv"
+    },
+    {
+      "path": "audit/concat_matched_lr5e-4.csv",
+      "status": "ok",
+      "bytes": 329,
+      "sha256": "97ea94afd40dc467",
+      "source": "audit/concat_matched_lr5e-4.csv"
+    },
+    {
+      "path": "audit/audit_report.md",
+      "status": "ok",
+      "bytes": 10881,
+      "sha256": "0bea5795802dab20",
+      "source": "audit/audit_report.md"
+    }
+  ]
+}

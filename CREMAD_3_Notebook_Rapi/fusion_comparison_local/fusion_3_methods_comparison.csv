@@ -1,0 +1,4 @@
+method,fusion_type,val_macro_f1,val_accuracy,trainable_fusion_params,best_epoch,audio_weight
+Weighted Late Fusion,Decision-level,0.7275812433405036,0.732568402471315,0,weight search (val),0.675
+Gated Feature Fusion,Feature-level,0.7260882908347042,0.7246248896734334,206150,5,
+Concatenation + MLP,Feature-level,0.7177708037582541,0.7175639894086496,344774,checkpoint e16,
